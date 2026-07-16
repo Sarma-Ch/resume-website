@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Career Highlights — Narasimha Sarma</title>
+  <link rel="stylesheet" href="myResume.css">
+</head>
+<body class="page-content projects-page">
+
+
+
+  <!-- Top navigation -->
+    <nav class="topnav">
+    <a href="index.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+   Home
+</a>
+<br>
+<a href="myInterests.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+   Interests &amp; Enjoyment
+</a>
+<br>
+
+    </nav>
+  </header>
+
+  <!-- Section tabs (placed above main content) -->
+  <div class="section-tabs" role="tablist" aria-label="Career Highlights tabs">
+    <a class="stab" href="#career-highlights">Career Highlights</a>
+    <a class="stab" href="#projects">Projects</a>
+    <a class="stab" href="#skills">Skills</a>
+    <a class="stab" href="#education">Education</a>
+    <a class="stab" href="#experience">Experience</a>
+  </div>
+
+  <!-- Main content -->
+  <main class="content container">
+
+    <!-- Combined parent section -->
+    <section id="career-highlights" class="card">
+      <h2>Career Highlights</h2>
+      <p>A quick overview of my Projects, Education, and Experience.</p>
+
+      <div class="ch-preview" style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;">
+        <div style="flex:1;min-width:160px">
+          <h3 style="margin:6px 0">📁 Projects</h3>
+          <p class="muted">Small descriptions of ML & web projects — iNotebook, NewsMonkey, etc.</p>
+        </div>
+        <div style="flex:1;min-width:160px">
+          <h3 style="margin:6px 0">🎓 Education</h3>
+          <p class="muted">R.V.R & J.C College of Engineering — B.Tech CSE (AI & ML), 2022–2026</p>
+        </div>
+        <div style="flex:1;min-width:160px">
+          <h3 style="margin:6px 0">💼 Experience</h3>
+          <p class="muted">Machine Learning Intern — SkillDzire (May 2025 – Jul 2025)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Individual sections (keep these detailed below the combined section) -->
+    <section id="projects" class="card">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <h3>INOTEBOOK — Online Note-Taking Platform <span class="tag-muted">Jan 2025</span></h3>
+        <p class="muted">MongoDB • Express • React • Node</p>
+        <ul>
+          <li>Create/edit/search notes with tags & basic rich text.</li>
+          <li>Secure storage and simple auth; responsive UI.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>NewsMonkey — News Portal <span class="tag-muted">Mar 2025</span></h3>
+        <p class="muted">React • Node • REST APIs</p>
+        <ul>
+          <li>Category feeds, article view, and simple personalization.</li>
+          <li>Practiced fetching APIs and client-side routing.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id = "skills" class="card">
+  <h2>Skills</h2>
+  <article class="skills-overview">
+    <p>Here are some of the technical skills and tools I have experience with:</p>
+
+  <div class="skill-grid">
+
+    <div class="skill">
+      <h3>Programming</h3>
+      <p>Python, C, Java (basics), JavaScript</p>
+    </div>
+
+    <div class="skill">
+      <h3>AI & ML</h3>
+      <p>scikit-learn, TensorFlow, PyTorch, Data preprocessing</p>
+    </div>
+
+    <div class="skill">
+      <h3>Web Development</h3>
+      <p>HTML, CSS, Node.js, Express, React (basics)</p>
+    </div>
+
+    <div class="skill">
+      <h3>Databases</h3>
+      <p>MongoDB, MySQL</p>
+    </div>
+
+    <div class="skill">
+      <h3>Tools</h3>
+      <p>Git, GitHub, Linux, VS Code, Postman</p>
+    </div>
+
+    <div class="skill">
+      <h3>Deployment</h3>
+      <p>Docker, Flask, API Integration</p>
+    </div>
+
+  </div>
+  </article>
+</section>
+
+
+    <section id="education" class="card">
+      <h2>Education</h2>
+      <p><strong>R.V.R &amp; J.C College of Engineering, Guntur</strong> — B.Tech CSE (AI &amp; ML), 2022–2026</p>
+      <p>CGPA: 7.75</p>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Experience</h2>
+      <p><strong>Machine Learning Intern — SkillDzire</strong> (May 2025 – Jul 2025)</p>
+      <ul>
+        <li>Worked on data preprocessing, model prototyping, and evaluation.</li>
+        <li>Collaborated with a small team to deploy a simple classification model.</li>
+      </ul>
+    </section>
+
+
+  </main>
+
+  <!-- Small inline script for tabs + smooth scroll + active highlight -->
+  <script>
+    (function(){
+      // safety: only run if DOM present
+      document.addEventListener('DOMContentLoaded', function() {
+        const tabs = Array.from(document.querySelectorAll('.section-tabs .stab'));
+        const sections = Array.from(document.querySelectorAll('#career-highlights, #projects,#skills, #education, #experience'));
+
+        if(!tabs.length || !sections.length) return;
+
+        // helper to remove active class
+        function clearActive() { tabs.forEach(t => t.classList.remove('active')); }
+
+        // click: smooth scroll + active class
+        tabs.forEach(tab => {
+          tab.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+
+            // smooth scroll to top of the section (account for any sticky headers)
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // set active tab
+            clearActive();
+            this.classList.add('active');
+            // update history (optional)
+            if (history.replaceState) {
+              history.replaceState(null, '', href);
+            }
+          });
+        });
+
+        // on scroll: determine which section is in view and highlight
+        let ticking = false;
+        window.addEventListener('scroll', function() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const offset = window.scrollY || window.pageYOffset;
+            // choose section whose top is <= offset + margin
+            const margin = 140; // adjust if you have fixed header height
+            let currentId = null;
+            for (const sec of sections) {
+              const top = sec.getBoundingClientRect().top + window.scrollY - margin;
+              const bottom = top + sec.offsetHeight;
+              if (offset >= top && offset < bottom) {
+                currentId = sec.id;
+                break;
+              }
+            }
+            if (!currentId) {
+              // if scrolled above first section or below last, clear active
+              clearActive();
+            } else {
+              clearActive();
+              const tab = tabs.find(t => t.getAttribute('href') === '#' + currentId);
+              if (tab) tab.classList.add('active');
+            }
+            ticking = false;
+          });
+        }, { passive: true });
+
+        // on load: if URL has hash, simulate click to set active
+        const hash = location.hash;
+        if (hash) {
+          const matchingTab = tabs.find(t => t.getAttribute('href') === hash);
+          if (matchingTab) {
+            matchingTab.click();
+          }
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

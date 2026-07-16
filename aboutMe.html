@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Narasimha Sarma — About</title>
+
+  <!-- your main stylesheet (must exist in same folder) -->
+  <link rel="stylesheet" href="myResume.css">
+  <!-- FORCE projects page background (place after myResume.css link) -->
+
+
+</head>
+<body class="about-page">
+  <div class="animated-bg">
+</div>
+
+
+  <!-- topbar / optional logo -->
+ <header class="topnav"></header>
+
+<a href="index.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+   Home
+</a>
+<br>
+
+<a href="myProjects.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+   Career-highlights
+</a>
+
+
+    <!-- optional right side nav (leave empty or add links) -->
+    <nav aria-label="Main navigation"></nav>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="content container" role="main">
+
+
+
+    <!-- Story Mode (inserted after your existing cards) -->
+    <section class="story-mode">
+      <div class="story-inner">
+
+        <header class="story-hero">
+          <h1>Narasimha Sarma Chavali</h1>
+          <p class="muted">AI &amp; ML Graduate — from Mulastanam</p>
+          <p class="lead">A short story about where I come from, what I learned, and where I’m going.</p>
+        </header>
+
+        <nav class="story-nav" aria-label="Story navigation">
+          <ul>
+            <li data-target="intro" class="active">Intro</li>
+            <li data-target="background">Background</li>
+            <li data-target="education">Education</li>
+            <li data-target="goal">Goal</li>
+          </ul>
+        </nav>
+
+        <article id="intro" class="story-chapter reveal">
+          <div class="story-card">
+            <h2>Introduction</h2>
+            <p>I’m <strong>Narasimha Sarma Chavali</strong>, an AI &amp; ML graduate who enjoys building practical, intelligent systems.</p>
+          </div>
+        </article>
+
+        <article id="background" class="story-chapter reveal">
+          <div class="story-card">
+            <h2>Background</h2>
+            <p>I am from <strong>Mulastanam</strong>. Growing up there shaped my curiosity and resourceful approach to problem solving.</p>
+          </div>
+        </article>
+
+        <article id="education" class="story-chapter reveal">
+          <div class="story-card">
+            <h2>Education</h2>
+            <p>I completed my B.Tech in <strong>Artificial Intelligence &amp; Machine Learning</strong> at <strong>R.V.R &amp; J.C. College of Engineering</strong>.</p>
+          </div>
+        </article>
+
+
+        <article id="goal" class="story-chapter reveal">
+          <div class="story-card">
+            <h2>Goal</h2>
+            <p> I aim to grow into a skilled Software Engineer who can build reliable, scalable applications while continuously improving my problem-solving, system design, and development skills.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- (Optional) Additional about cards — remove or keep -->
+    <!-- Example: Education card (if you want a static card in addition to Story Mode) -->
+    <!--
+    <section class="card education">
+      <h2>Education</h2>
+      <p>B.Tech — AI & ML, R.V.R & J.C. College of Engineering</p>
+    </section>
+    -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer container" role="contentinfo" style="padding:24px 0; text-align:center;">
+    <small>&copy; <span id="year"></span> Narasimha Sarma Chavali — Built with ♥</small>
+  </footer>
+
+  <!-- Story Mode JS: reveal on scroll + nav sync -->
+  <script>
+  (function() {
+    // small helper to avoid errors if story-mode not present
+    const root = document.querySelector('.story-mode');
+    if (!root) return;
+
+    const chapters = Array.from(root.querySelectorAll('.story-chapter'));
+    const navItems = Array.from(root.querySelectorAll('.story-nav li'));
+
+    // IntersectionObserver to reveal chapters
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          const id = e.target.id;
+          navItems.forEach(n => n.classList.toggle('active', n.dataset.target === id));
+        }
+      });
+    }, { threshold: 0.45 });
+
+    chapters.forEach(c => obs.observe(c));
+
+    // nav click -> smooth scroll to target
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const target = document.getElementById(item.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    // set initial visibility for the first chapter
+    if (chapters[0]) chapters[0].classList.add('is-visible');
+
+    // footer year
+    const yr = document.getElementById('year');
+    if (yr) yr.textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>

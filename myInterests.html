@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interests & Hobbies — Narasimha Sarma</title>
+  <link rel="stylesheet" href="myResume.css">
+</head>
+
+<body class="page-content interests-page">
+  <div class="animated-bg">
+</div>
+
+
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <nav class="topnav">
+     
+  <a href="index.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+   Home
+</a>
+<br>
+
+<a href="myProjects.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+   Career-highlights
+</a>
+<br>
+
+<a href="aboutMe.html" 
+   class="toplink" 
+   style="display:inline-block; padding:8px 14px; color:black; text-decoration:none; font-weight:600;">
+  About</a>
+
+      </nav>
+  </header>
+
+<main class="content container">
+
+  <div class="interests-container">
+
+    <h1 class="interest-title">My Interests & Hobbies</h1>
+    <p class="interest-sub">A few things that I enjoy and keep me motivated.</p><br>
+
+    <div class="interest-grid">
+
+      <div class="interest-card">
+        <div class="icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Exploring machine learning, neural networks, and automation ideas.</p>
+      </div>
+
+      <div class="interest-card">
+        <div class="icon">💻</div>
+        <h3>MERN Development</h3>
+        <p>Building small apps and learning full-stack development.</p>
+      </div>
+
+      <div class="interest-card">
+        <div class="icon">☁️</div>
+        <h3>Cloud Technologies</h3>
+        <p>AWS, Azure, deployments, testing cloud tools.</p>
+      </div>
+
+      <div class="interest-card">
+        <div class="icon">🏐</div>
+        <h3>Volleyball</h3>
+        <p>Played as team lead in inter-college tournaments.</p>
+      </div>
+
+      <div class="interest-card">
+        <div class="icon">🎧</div>
+        <h3>Music</h3>
+        <p>Soft pop, lo-fi, and hip-hop playlists.</p>
+      </div>
+
+      <div class="interest-card">
+        <div class="icon">📺</div>
+        <h3>Tech Videos</h3>
+        <p>I enjoy coding tutorials, tech reviews, and dev talks.</p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+  
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <a class="back" href="index.html">← Back to Home</a>
+  </footer>
+
+<script>
+(function(){
+  // robust initializer with retries
+  function initOnce() {
+    const container = document.querySelector('.interests-container');
+    if (!container) {
+      console.warn('interests-container not found yet.');
+      return false;
+    }
+
+    const cards = Array.from(container.querySelectorAll('.interest-card'));
+    if (!cards.length) {
+      console.warn('No .interest-card children found inside .interests-container.');
+      return false;
+    }
+
+    const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    const intensity = 12; // degrees tilt
+
+    // set blobs initial variables
+    container.style.setProperty('--blob-x', '0px');
+    container.style.setProperty('--blob-y', '0px');
+
+    function onPointerMove(e) {
+      if (isTouch) return;
+      const rect = container.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const px = (e.clientX - cx) / (rect.width/2); // -1..1
+      const py = (e.clientY - cy) / (rect.height/2);
+
+      // blobs parallax
+      const maxTranslate = 14;
+      container.style.setProperty('--blob-x', (px * maxTranslate) + 'px');
+      container.style.setProperty('--blob-y', (py * maxTranslate) + 'px');
+
+      // card-wise tilt
+      cards.forEach(card => {
+        const r = card.getBoundingClientRect();
+        const rcx = r.left + r.width/2;
+        const rcy = r.top + r.height/2;
+        const rx = (e.clientX - rcx) / (r.width/2);
+        const ry = (e.clientY - rcy) / (r.height/2);
+        const rotY = Math.max(Math.min(rx * intensity, intensity), -intensity);
+        const rotX = Math.max(Math.min(-ry * intensity, intensity), -intensity);
+        const tz = 6 * (1 - Math.max(Math.abs(rx), Math.abs(ry)));
+        card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(${tz}px)`;
+      });
+    }
+
+    function onLeave() {
+      cards.forEach(card => card.style.transform = '');
+      container.style.setProperty('--blob-x', '0px');
+      container.style.setProperty('--blob-y', '0px');
+    }
+
+    // click select
+    container.addEventListener('click', e => {
+      const clicked = e.target.closest('.interest-card');
+      if (!clicked || !container.contains(clicked)) return;
+      cards.forEach(c => c.classList.remove('selected'));
+      clicked.classList.add('selected');
+      console.log('Selected interest:', clicked.querySelector('h3') ? clicked.querySelector('h3').textContent.trim() : clicked.textContent.trim());
+    });
+
+    if (!isTouch) {
+      window.addEventListener('pointermove', onPointerMove);
+      container.addEventListener('pointerleave', onLeave);
+    } else {
+      console.log('Touch device detected — tilt disabled.');
+    }
+
+    // set first as selected by default
+    if (cards[0]) cards[0].classList.add('selected');
+
+    console.log('Interests: initialized', cards.length, 'cards. Touch:', isTouch);
+    return true;
+  }
+
+  // try init on DOMContentLoaded, with retries if necessary
+  function ready(fn) {
+    if (document.readyState !== 'loading') return fn();
+    document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function(){
+    let attempts = 0;
+    const maxAttempts = 6;
+    const id = setInterval(() => {
+      attempts++;
+      const ok = initOnce();
+      if (ok || attempts >= maxAttempts) clearInterval(id);
+    }, 300);
+  });
+})();
+</script>
+
+
+
+</body>
+</html>
